@@ -16,10 +16,16 @@ export interface HolidayPeriod {
 }
 
 export const HOLIDAY_PERIOD: HolidayPeriod = {
-  firstClosedDay: '2026-07-28',
-  lastClosedDay: '2026-08-08',
-  reopenDay: '2026-08-10',
-  announceFrom: '2026-07-01',
+  firstClosedDay: '2026-12-24',
+  lastClosedDay: '2026-12-26',
+  reopenDay: '2026-12-28',
+  announceFrom: '2026-12-23',
+};
+
+/** New Year greeting in the banner. Both days are inclusive (YYYY-MM-DD). */
+export const NEW_YEAR_GREETING = {
+  firstDay: '2026-12-23',
+  lastDay: '2027-01-01',
 };
 
 /**
@@ -73,8 +79,19 @@ export class HolidayService {
       this.today().getTime() < this.reopen.getTime(),
   );
 
-  /** Whether banner / notices should be rendered at all. */
+  /** Whether the closure notices should be rendered at all. */
   readonly isActive = computed(() => this.isUpcoming() || this.isClosed());
+
+  readonly isGreeting = computed(
+    () =>
+      this.today().getTime() >= parseDay(NEW_YEAR_GREETING.firstDay).getTime() &&
+      this.today().getTime() <= parseDay(NEW_YEAR_GREETING.lastDay).getTime(),
+  );
+
+  /** The banner carries the closure notice, the greeting, or both. */
+  readonly isBannerVisible = computed(
+    () => this.isActive() || this.isGreeting(),
+  );
 
   readonly fromDate = computed(() => this.format(this.firstClosed));
   readonly toDate = computed(() => this.format(this.lastClosed));

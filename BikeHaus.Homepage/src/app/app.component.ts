@@ -78,7 +78,7 @@ export class AppComponent implements OnInit {
   private document = inject(DOCUMENT);
   private injector = inject(Injector);
 
-  holidayActive = this.holidayService.isActive;
+  holidayActive = this.holidayService.isBannerVisible;
 
   ngOnInit(): void {
     // Set initial translations

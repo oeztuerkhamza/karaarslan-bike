@@ -403,7 +403,7 @@ export class NavbarComponent {
   private platformId = inject(PLATFORM_ID);
   private isBrowser = isPlatformBrowser(this.platformId);
 
-  holidayActive = this.holidayService.isActive;
+  holidayActive = this.holidayService.isBannerVisible;
   t = this.translationService.translations;
   currentLang = this.translationService.currentLanguage;
   logoUrl = this.shopInfoService.logoUrl;

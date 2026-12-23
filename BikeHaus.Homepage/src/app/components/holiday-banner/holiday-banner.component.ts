@@ -15,8 +15,9 @@ import { HolidayService } from '../../services/holiday.service';
   standalone: true,
   imports: [CommonModule],
   template: `
-    @if (holiday.isActive()) {
+    @if (holiday.isBannerVisible()) {
       <div class="holiday-banner" role="status">
+        @if (holiday.isActive()) {
         <div class="container banner-inner">
           <span class="badge">
             <svg
@@ -38,6 +39,10 @@ import { HolidayService } from '../../services/holiday.service';
             <span>{{ reopenText() }}</span>
           </p>
         </div>
+        }
+        @if (holiday.isGreeting()) {
+          <p class="greeting">{{ t().newYearGreeting }}</p>
+        }
       </div>
     }
   `,
@@ -98,6 +103,17 @@ import { HolidayService } from '../../services/holiday.service';
         opacity: 0.9;
       }
 
+      .greeting {
+        margin: 0;
+        padding: 0.5rem 1rem;
+        background: #2b211a;
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+      }
+
       @media (max-width: 768px) {
         .banner-inner {
           flex-direction: column;
@@ -127,7 +143,8 @@ export class HolidayBannerComponent implements AfterViewInit, OnDestroy {
   t = this.translationService.translations;
 
   ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId) || !this.holiday.isActive()) return;
+    if (!isPlatformBrowser(this.platformId) || !this.holiday.isBannerVisible())
+      return;
 
     const banner: HTMLElement | null =
       this.elementRef.nativeElement.querySelector('.holiday-banner');

@@ -317,6 +317,7 @@ export interface Translations {
   holidayClosedRange: string;
   holidayReopen: string;
   holidayContactHint: string;
+  newYearGreeting: string;
 
   // Days (short) for contact
   monShort: string;
@@ -771,6 +772,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     holidayReopen: 'Ab {weekday}, {reopen} sind wir wieder wie gewohnt für Sie da.',
     holidayContactHint:
       'Anfragen per WhatsApp und E-Mail beantworten wir nach unserer Rückkehr.',
+    newYearGreeting: 'Wir wünschen Ihnen ein frohes und gesundes neues Jahr 2027!',
 
     // Days (short)
     monShort: 'Mo',
@@ -1251,6 +1253,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     holidayReopen: 'We are back for you on {weekday}, {reopen}.',
     holidayContactHint:
       'We will answer WhatsApp messages and emails once we are back.',
+    newYearGreeting: 'We wish you a happy and healthy New Year 2027!',
 
     monShort: 'Mon',
     tueShort: 'Tue',
@@ -1733,6 +1736,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     holidayReopen: 'Nous vous accueillons à nouveau {weekday} {reopen}.',
     holidayContactHint:
       'Nous répondrons aux messages WhatsApp et aux e-mails dès notre retour.',
+    newYearGreeting: 'Nous vous souhaitons une bonne et heureuse année 2027 !',
 
     // Days (short)
     monShort: 'Lu',
@@ -2222,6 +2226,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     holidayReopen: '{reopen} {weekday} gününden itibaren yeniden hizmetinizdeyiz.',
     holidayContactHint:
       'WhatsApp ve e-posta mesajlarınızı dönüşümüzde yanıtlayacağız.',
+    newYearGreeting: 'Yeni yılınızı kutlar, sağlıklı ve mutlu bir 2027 dileriz!',
 
     // Days (short)
     monShort: 'Pzt',
@@ -2706,6 +2711,7 @@ const TRANSLATIONS: Record<Language, Translations> = {
     holidayReopen: 'We zijn er weer voor u op {weekday} {reopen}.',
     holidayContactHint:
       'WhatsApp-berichten en e-mails beantwoorden we zodra we terug zijn.',
+    newYearGreeting: 'Wij wensen u een gelukkig en gezond nieuwjaar 2027!',
 
     monShort: 'Ma',
     tueShort: 'Di',
