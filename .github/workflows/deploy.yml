@@ -111,8 +111,6 @@ jobs:
               fi
             }
             [ -z "${INDEXNOW_API_KEY:-}" ] && INDEXNOW_API_KEY="$(_read_env INDEXNOW_API_KEY)"
-            GOOGLE_PLACES_API_KEY="$(_read_env GOOGLE_PLACES_API_KEY)"
-            GOOGLE_PLACES_PLACE_ID="$(_read_env GOOGLE_PLACES_PLACE_ID)"
             [ -z "${SMTP_PASSWORD:-}" ] && SMTP_PASSWORD="$(_read_env SMTP_PASSWORD)"
 
             # Kampagnen-Postfach. Ohne Passwort verschickt die
@@ -141,8 +139,8 @@ jobs:
 
             echo "==> Writing .env"
             umask 077
-            printf 'JWT_SECRET_KEY=%s\nINDEXNOW_API_KEY=%s\nGOOGLE_PLACES_API_KEY=%s\nGOOGLE_PLACES_PLACE_ID=%s\nSMTP_HOST=mail.karaarslan-bike.de\nSMTP_PORT=587\nSMTP_USERNAME=no-reply@karaarslan-bike.de\nSMTP_PASSWORD=%s\nSMTP_USESSL=false\nSMTP_FROMEMAIL=no-reply@karaarslan-bike.de\nSMTP_FROMNAME=Karaarslan Bike\nCAMPAIGN_SMTP_USERNAME=esat@karaarslan-bike.de\nCAMPAIGN_SMTP_PASSWORD=%s\nCAMPAIGN_SMTP_FROMEMAIL=esat@karaarslan-bike.de\nCAMPAIGN_SMTP_FROMNAME=Esat Karaarslan\nREVIEW_AUTOMATION_ENABLED=%s\nUNSUBSCRIBE_SECRET=%s\n' \
-              "${JWT_SECRET_KEY}" "${INDEXNOW_API_KEY}" "${GOOGLE_PLACES_API_KEY}" "${GOOGLE_PLACES_PLACE_ID}" "${SMTP_PASSWORD}" \
+            printf 'JWT_SECRET_KEY=%s\nINDEXNOW_API_KEY=%s\nSMTP_HOST=mail.karaarslan-bike.de\nSMTP_PORT=587\nSMTP_USERNAME=no-reply@karaarslan-bike.de\nSMTP_PASSWORD=%s\nSMTP_USESSL=false\nSMTP_FROMEMAIL=no-reply@karaarslan-bike.de\nSMTP_FROMNAME=Karaarslan Bike\nCAMPAIGN_SMTP_USERNAME=esat@karaarslan-bike.de\nCAMPAIGN_SMTP_PASSWORD=%s\nCAMPAIGN_SMTP_FROMEMAIL=esat@karaarslan-bike.de\nCAMPAIGN_SMTP_FROMNAME=Esat Karaarslan\nREVIEW_AUTOMATION_ENABLED=%s\nUNSUBSCRIBE_SECRET=%s\n' \
+              "${JWT_SECRET_KEY}" "${INDEXNOW_API_KEY}" "${SMTP_PASSWORD}" \
               "${CAMPAIGN_SMTP_PASSWORD}" "${REVIEW_AUTOMATION_ENABLED}" "${UNSUBSCRIBE_SECRET}" > .env
             chmod 600 .env
 

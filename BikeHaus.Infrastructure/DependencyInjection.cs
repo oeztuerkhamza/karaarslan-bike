@@ -76,8 +76,6 @@ public static class DependencyInjection
         services.AddHttpClient<IMailboxProvisioningService, MailcowMailboxProvisioningService>();
         services.AddHttpClient("IndexNow");
         services.AddScoped<IIndexNowService, IndexNowService>();
-        services.AddHttpClient("GooglePlaces");
-        services.AddScoped<IGoogleReviewsService, GoogleReviewsService>();
         services.AddScoped<IExportService>(sp =>
         {
             var uploadsPath = configuration["FileStorage:BasePath"]

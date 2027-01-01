@@ -118,7 +118,6 @@ Aşağıdaki bilgiler hâlâ placeholder:
 | Telefon/WhatsApp | `[TELEFON]`          | translation.service.ts                                |
 | Instagram URL    | `[INSTAGRAM_URL]`    | translation.service.ts                                |
 | Facebook URL     | `[FACEBOOK_URL]`     | translation.service.ts                                |
-| Google Places ID | `[GOOGLE_PLACES_ID]` | appsettings.json                                      |
 | Çalışma saatleri | `[CALISMA_SAATLERI]` | index.html (schema.org), translation.service.ts       |
 
 ### Adım 12 — Test (❗ Yapılacak)
@@ -145,7 +144,6 @@ Lünen           → Şehir adı
 [INSTAGRAM_URL]   → Instagram profil linki
 [FACEBOOK_URL]    → Facebook profil linki
 [WA_NUMARA]       → WhatsApp numarası (uluslararası format, örn. 4915566300011)
-[GOOGLE_PLACES_ID]→ Google Places API Place ID
 [LAT]             → Enlem koordinatı
 [LNG]             → Boylam koordinatı
 [SMTP_HOST]       → E-posta sunucusu adresi
